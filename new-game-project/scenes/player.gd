@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export_range(100.0,1000.0,10) var speed:float =300.0
 var direction:Vector2=Vector2(0,0)
-var score:int =0
+
 var is_alive:bool =true
 var screen_size:Vector2
 const HALF_SIZE=20.0

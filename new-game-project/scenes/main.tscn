@@ -1,8 +1,34 @@
 [gd_scene format=3 uid="uid://155xx7s6y6ta"]
 
+[ext_resource type="Script" uid="uid://d1k133yxl1vf1" path="res://scenes/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://cohiqpndtgam" path="res://scenes/enemy.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cpsebg2lxc8ax" path="res://scenes/coin.tscn" id="3_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=1874978590]
+script = ExtResource("1_0wfyh")
+enemy_scene = ExtResource("2_0wfyh")
+coin_scene = ExtResource("3_jyhfs")
 
 [node name="Player" parent="." unique_id=536069841 instance=ExtResource("1_o5qli")]
 position = Vector2(500, 300)
+speed = 400.0
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1705355602]
+autostart = true
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=829034220]
+autostart = true
+
+[node name="CollectibleTimer" type="Timer" parent="." unique_id=397105434]
+wait_time = 5.0
+autostart = true
+
+[node name="DiffucultTimer" type="Timer" parent="." unique_id=1432174089]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_enemy_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="CollectibleTimer" to="." method="_on_collectible_timer_timeout"]
+[connection signal="timeout" from="DiffucultTimer" to="." method="_on_diffucult_timer_timeout"]
