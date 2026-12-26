@@ -14,3 +14,9 @@ polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1620484023]
 shape = SubResource("RectangleShape2D_u8vuu")
+
+[node name="DashTimer" type="Timer" parent="." unique_id=1031761062]
+wait_time = 0.15
+one_shot = true
+
+[connection signal="timeout" from="DashTimer" to="." method="_on_dash_timer_timeout"]
